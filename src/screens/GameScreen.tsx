@@ -8,6 +8,7 @@ import {
   PlayerPanel,
   PublicEventLog,
   TargetSelector,
+  useAutoFitText,
 } from "../components";
 
 const GAME_SECTIONS = ["chamber", "action", "items"] as const;
@@ -71,6 +72,10 @@ export function GameScreen({
   const shotReady = selectedTarget !== null;
   const targetName =
     selectedTarget === null ? null : players[selectedTarget].name;
+  const turnLabel = `${active.name}'s turn`;
+  const triggerLabel = targetName ? `Pull at ${targetName}` : "Select a target";
+  const turnLabelRef = useAutoFitText<HTMLElement>(turnLabel);
+  const triggerLabelRef = useAutoFitText<HTMLElement>(triggerLabel);
   const [activeSection, setActiveSection] =
     useState<GameSection>("action");
   const [utilityDrawerOpen, setUtilityDrawerOpen] = useState(false);
@@ -267,7 +272,12 @@ export function GameScreen({
 
         <div className="game-topbar">
           <div className="turn-plate" aria-live="polite">
-            <strong>{active.name}&apos;s turn</strong>
+            <strong
+              ref={turnLabelRef}
+              data-fit-text="player-name"
+            >
+              {turnLabel}
+            </strong>
           </div>
           <div className="game-topbar-actions">
             <button
@@ -455,7 +465,13 @@ export function GameScreen({
                 disabled={!shotReady}
                 onClick={onPullTrigger}
               >
-                {targetName ? `Pull at ${targetName}` : "Select a target"}
+                <strong
+                  ref={triggerLabelRef}
+                  className="trigger-button__label"
+                  data-fit-text="player-name"
+                >
+                  {triggerLabel}
+                </strong>
               </button>
             </div>
           </section>

@@ -2,6 +2,7 @@ import { classNames } from "./classNames";
 import type { PlayerPanelPlayer, StatusView } from "./componentTypes";
 import { HealthDisplay } from "./HealthDisplay";
 import { StatusBadge } from "./StatusBadge";
+import { useAutoFitText } from "./useAutoFitText";
 
 export interface PlayerPanelProps {
   readonly player?: PlayerPanelPlayer;
@@ -35,6 +36,7 @@ export function PlayerPanel({
   const resolvedItemCount =
     itemCount ?? player?.itemCount ?? player?.items?.length;
   const resolvedStatuses = statuses ?? player?.statuses ?? [];
+  const playerNameRef = useAutoFitText<HTMLHeadingElement>(resolvedName);
 
   return (
     <section
@@ -52,7 +54,13 @@ export function PlayerPanel({
     >
       <header className="player-panel__header">
         <div className="player-panel__identity">
-          <h2 className="player-panel__name player-name">{resolvedName}</h2>
+          <h2
+            ref={playerNameRef}
+            className="player-panel__name player-name"
+            data-fit-text="player-name"
+          >
+            {resolvedName}
+          </h2>
         </div>
         {resolvedItemCount === undefined ? null : (
           <span

@@ -42,4 +42,20 @@ describe("remaining health slots", () => {
     expect(markup.match(/data-state="filled"/g)).toHaveLength(2);
     expect(markup.match(/data-state="empty"/g)).toHaveLength(2);
   });
+
+  it("keeps a complete long player name inside the text-fitting hook", () => {
+    const longName = "Alexandria Montgomery Neverending";
+    const markup = renderToStaticMarkup(
+      <PlayerPanel
+        name={longName}
+        currentHealth={4}
+        maxHealth={4}
+        itemCount={2}
+      />,
+    );
+
+    expect(markup).toContain(`>${longName}</h2>`);
+    expect(markup).toContain('data-fit-text="player-name"');
+    expect(markup).not.toContain("...");
+  });
 });

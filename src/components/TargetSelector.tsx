@@ -1,4 +1,5 @@
 import { classNames } from "./classNames";
+import { useAutoFitText } from "./useAutoFitText";
 
 export interface TargetSelectorProps<PlayerId extends string | number = string | number> {
   readonly activePlayerId: PlayerId;
@@ -21,6 +22,8 @@ export function TargetSelector<PlayerId extends string | number>({
   disabled = false,
   className,
 }: TargetSelectorProps<PlayerId>) {
+  const activeNameRef = useAutoFitText<HTMLElement>(activePlayerName);
+  const opponentNameRef = useAutoFitText<HTMLElement>(otherPlayerName);
   const selfSelected =
     selectedTargetId === activePlayerId || selectedTargetId === "self";
   const opponentSelected =
@@ -47,7 +50,11 @@ export function TargetSelector<PlayerId extends string | number>({
           onClick={() => onSelectTarget(activePlayerId)}
         >
           <span className="target-selector__option-kicker">Yourself</span>
-          <strong className="target-selector__option-name">
+          <strong
+            ref={activeNameRef}
+            className="target-selector__option-name"
+            data-fit-text="player-name"
+          >
             {activePlayerName}
           </strong>
           {selfSelected ? (
@@ -71,7 +78,11 @@ export function TargetSelector<PlayerId extends string | number>({
           <span className="target-selector__option-kicker">
             Opponent
           </span>
-          <strong className="target-selector__option-name">
+          <strong
+            ref={opponentNameRef}
+            className="target-selector__option-name"
+            data-fit-text="player-name"
+          >
             {otherPlayerName}
           </strong>
           {opponentSelected ? (

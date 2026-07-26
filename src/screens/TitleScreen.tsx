@@ -1,3 +1,5 @@
+import { useAutoFitText } from "../components";
+
 interface TitleScreenProps {
   hasSavedMatch: boolean;
   onStart: () => void;
@@ -13,10 +15,20 @@ export function TitleScreen({
   onHowToPlay,
   onAbout,
 }: TitleScreenProps) {
+  const titleRef = useAutoFitText<HTMLHeadingElement>("The Chamber");
+
   return (
     <main className="screen title-screen">
       <section className="title-poster" aria-labelledby="game-title">
-        <h1 id="game-title">The Chamber</h1>
+        <div className="title-heading-slot">
+          <h1
+            id="game-title"
+            ref={titleRef}
+            data-fit-text="title"
+          >
+            The Chamber
+          </h1>
+        </div>
         <p className="title-subtitle">
           A local two-player game inspired directly by Buckshot Roulette
         </p>

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { TargetSelector } from "../components";
 
 describe("TargetSelector player names", () => {
-  it("renders both complete long names in the wrapping name element", () => {
+  it("renders both complete long names in fixed text-fitting slots", () => {
     const markup = renderToStaticMarkup(
       <TargetSelector
         activePlayerId={0}
@@ -16,11 +16,12 @@ describe("TargetSelector player names", () => {
     );
 
     expect(markup).toContain(
-      '<strong class="target-selector__option-name">Alexandria Montgomery the Third</strong>',
+      '<strong class="target-selector__option-name" data-fit-text="player-name">Alexandria Montgomery the Third</strong>',
     );
     expect(markup).toContain(
-      '<strong class="target-selector__option-name">Bartholomew NeverendingSurname</strong>',
+      '<strong class="target-selector__option-name" data-fit-text="player-name">Bartholomew NeverendingSurname</strong>',
     );
+    expect(markup.match(/data-fit-text="player-name"/g)).toHaveLength(2);
   });
 
   it("keeps the selected state clear with long names", () => {

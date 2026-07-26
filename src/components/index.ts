@@ -47,6 +47,11 @@ export type { ItemHandProps } from "./ItemHand";
 export { TargetSelector } from "./TargetSelector";
 export type { TargetSelectorProps } from "./TargetSelector";
 
+export {
+  calculateFittedFontSize,
+  useAutoFitText,
+} from "./useAutoFitText";
+
 export { Modal } from "./Modal";
 export type { ModalProps } from "./Modal";
 
