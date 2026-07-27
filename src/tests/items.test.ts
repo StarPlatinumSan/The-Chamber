@@ -238,7 +238,7 @@ describe("Beer", () => {
     expect(result.phase).toBe("reloadAnnouncement");
     expect(result.activePlayer).toBe(0);
     expect(result.requiresPassAfterReload).toBe(false);
-    expect(result.chamber.length).toBeGreaterThanOrEqual(4);
+    expect(result.chamber.length).toBeGreaterThanOrEqual(2);
     expect(result.players[0].items).toHaveLength(2);
     expect(result.players[1].items).toHaveLength(
       state.players[1].items.length + 2,

@@ -8,7 +8,7 @@ No official Buckshot Roulette artwork, logos, audio, source code, or other offic
 
 - React, Vite, and strict TypeScript
 - A reducer-driven local multiplayer game
-- Random 4-8 card chambers containing at least one Bullet and one Blank Round
+- Random 2-8 card chambers containing at least one Bullet and one Blank Round, with no more than a two-card difference between their counts
 - All eight item effects: Loupe, Cigarettes, Beer, Cutter, Handcuffs, Burner Phone, Expired Medicine, and Adrenaline
 - A full-screen device-passing curtain with press-and-hold confirmation
 - Private Loupe and Burner Phone reveals

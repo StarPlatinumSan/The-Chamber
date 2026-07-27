@@ -147,6 +147,21 @@ describe("match persistence", () => {
     ["mismatched chamber totals", (state: Record<string, any>) => {
       state.announcedChamber.bullet += 1;
     }],
+    ["unbalanced chamber composition", (state: Record<string, any>) => {
+      state.chamber = [
+        "bullet",
+        "bullet",
+        "bullet",
+        "bullet",
+        "bullet",
+        "blank",
+      ];
+      state.chamberDiscard = [];
+      state.announcedChamber = {
+        bullet: 5,
+        blank: 1,
+      };
+    }],
     ["duplicate item ID", (state: Record<string, any>) => {
       state.itemDeck[0].id = state.players[0].items[0].id;
     }],

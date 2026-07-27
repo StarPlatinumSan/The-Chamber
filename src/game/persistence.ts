@@ -1,5 +1,9 @@
 import { countChamberCards } from "./chamber";
-import { GAME_CONFIG, type GameConfig } from "./gameConfig";
+import {
+  CHAMBER_LIMITS,
+  GAME_CONFIG,
+  type GameConfig,
+} from "./gameConfig";
 import {
   CHAMBER_CARDS,
   ITEM_TYPES,
@@ -415,8 +419,11 @@ function chamberStateIsValid(
     state.chamber.length === 0 ||
     announcedTotal < config.chamberSize.minimum ||
     announcedTotal > config.chamberSize.maximum ||
-    state.announcedChamber.bullet < 1 ||
-    state.announcedChamber.blank < 1
+    state.announcedChamber.bullet < CHAMBER_LIMITS.minimumBullets ||
+    state.announcedChamber.blank < CHAMBER_LIMITS.minimumBlanks ||
+    Math.abs(
+      state.announcedChamber.bullet - state.announcedChamber.blank,
+    ) > CHAMBER_LIMITS.maximumCountDifference
   ) {
     return false;
   }

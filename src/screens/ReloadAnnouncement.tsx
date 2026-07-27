@@ -23,7 +23,7 @@ export function ReloadAnnouncement({
 
         <div
           className="reload-counts"
-          aria-label={`${bullets} bullets and ${blanks} empty chambers`}
+          aria-label={`${bullets} bullets and ${blanks} blank ${blanks === 1 ? "round" : "rounds"}`}
         >
           <div className="reload-count reload-count-bullet">
             <CardArtwork
@@ -43,7 +43,7 @@ export function ReloadAnnouncement({
               className="reload-count__artwork"
             />
             <strong>{blanks}</strong>
-            <span>Empty chamber{blanks === 1 ? "" : "s"}</span>
+            <span>Blank</span>
           </div>
         </div>
 

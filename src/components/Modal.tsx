@@ -32,6 +32,7 @@ const FOCUSABLE_SELECTOR = [
 
 export interface ModalProps {
   readonly title: ReactNode;
+  readonly titleVisuallyHidden?: boolean;
   readonly children: ReactNode;
   readonly eyebrow?: ReactNode;
   readonly description?: ReactNode;
@@ -49,6 +50,7 @@ export interface ModalProps {
 
 export function Modal({
   title,
+  titleVisuallyHidden = false,
   children,
   eyebrow,
   description,
@@ -174,7 +176,13 @@ export function Modal({
           {eyebrow === undefined ? null : (
             <div className="modal__eyebrow">{eyebrow}</div>
           )}
-          <h2 className="modal__title" id={titleId}>
+          <h2
+            className={classNames(
+              "modal__title",
+              titleVisuallyHidden && "visually-hidden",
+            )}
+            id={titleId}
+          >
             {title}
           </h2>
           {description === undefined ? null : (

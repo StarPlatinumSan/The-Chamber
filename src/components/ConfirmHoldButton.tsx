@@ -9,6 +9,7 @@ import type {
   ButtonHTMLAttributes,
   CSSProperties,
   KeyboardEvent,
+  MouseEvent,
   PointerEvent,
   ReactNode,
 } from "react";
@@ -22,6 +23,7 @@ type NativeButtonProps = Omit<
   | "onPointerUp"
   | "onPointerCancel"
   | "onLostPointerCapture"
+  | "onContextMenu"
   | "onKeyDown"
   | "onKeyUp"
   | "onBlur"
@@ -51,6 +53,7 @@ export function ConfirmHoldButton({
   ...buttonProps
 }: ConfirmHoldButtonProps) {
   const instructionId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const timerRef = useRef<number | null>(null);
   const intervalRef = useRef<number | null>(null);
   const startedAtRef = useRef(0);
@@ -69,6 +72,24 @@ export function ConfirmHoldButton({
   useEffect(() => {
     onConfirmRef.current = onConfirm;
   }, [onConfirm]);
+
+  useEffect(() => {
+    const button = buttonRef.current;
+    if (button === null || disabled) {
+      return;
+    }
+
+    const preventNativeLongPress = (event: globalThis.TouchEvent) => {
+      event.preventDefault();
+    };
+    button.addEventListener("touchstart", preventNativeLongPress, {
+      passive: false,
+    });
+
+    return () => {
+      button.removeEventListener("touchstart", preventNativeLongPress);
+    };
+  }, [disabled]);
 
   const clearScheduledWork = useCallback(() => {
     if (timerRef.current !== null) {
@@ -170,6 +191,11 @@ export function ConfirmHoldButton({
     resetHold();
   };
 
+  const handleContextMenu = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== " " && event.key !== "Enter") {
       return;
@@ -192,6 +218,9 @@ export function ConfirmHoldButton({
     ...style,
     "--hold-progress": `${(progress * 100).toFixed(1)}%`,
     touchAction: "none",
+    WebkitTouchCallout: "none",
+    WebkitUserSelect: "none",
+    userSelect: "none",
   } as CSSProperties;
   const state = isComplete ? "complete" : isHolding ? "holding" : "idle";
   const combinedDescription = [describedBy, instructionId]
@@ -202,6 +231,7 @@ export function ConfirmHoldButton({
     <>
       <button
         {...buttonProps}
+        ref={buttonRef}
         type={type}
         disabled={disabled}
         className={classNames(
@@ -220,6 +250,7 @@ export function ConfirmHoldButton({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
         onLostPointerCapture={releaseHold}
+        onContextMenu={handleContextMenu}
         onKeyDown={handleKeyDown}
         onKeyUp={handleKeyUp}
         onBlur={resetHold}

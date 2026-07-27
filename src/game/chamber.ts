@@ -49,9 +49,21 @@ export function createChamber(
     maximum,
     rng,
   );
-  const bulletCount = randomIntInclusive(
+  const minimumBalancedBullets = Math.max(
     CHAMBER_LIMITS.minimumBullets,
+    Math.ceil(
+      (size - CHAMBER_LIMITS.maximumCountDifference) / 2,
+    ),
+  );
+  const maximumBalancedBullets = Math.min(
     size - CHAMBER_LIMITS.minimumBlanks,
+    Math.floor(
+      (size + CHAMBER_LIMITS.maximumCountDifference) / 2,
+    ),
+  );
+  const bulletCount = randomIntInclusive(
+    minimumBalancedBullets,
+    maximumBalancedBullets,
     rng,
   );
   const blankCount = size - bulletCount;

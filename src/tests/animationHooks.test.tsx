@@ -6,6 +6,7 @@ import {
   normalizeCardKey,
 } from "../components";
 import { ITEM_TYPES } from "../game";
+import { GameOverScreen } from "../screens";
 
 describe("animation hooks", () => {
   it.each(ITEM_TYPES)("marks a used %s card for its one-shot animation", (type) => {
@@ -31,6 +32,22 @@ describe("animation hooks", () => {
     expect(discardMarkup).toContain(
       "discard-pile__card--bullet discard-pile__card--latest",
     );
+  });
+
+  it("marks the winner sheet with its page-slide entrance hook", () => {
+    const winnerMarkup = renderToStaticMarkup(
+      <GameOverScreen
+        winner={{ id: "one", name: "Alex", health: 2, itemsUsed: 3 }}
+        loser={{ id: "two", name: "Sam", health: 0, itemsUsed: 1 }}
+        turns={7}
+        bulletsRevealed={3}
+        blanksRevealed={4}
+        onRematch={() => undefined}
+        onTitle={() => undefined}
+      />,
+    );
+
+    expect(winnerMarkup).toContain("result-sheet--winner");
   });
 
 });

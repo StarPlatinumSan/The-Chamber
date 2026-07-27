@@ -36,28 +36,68 @@ describe("random and chamber helpers", () => {
       expect(chamber.counts.blank).toBeGreaterThanOrEqual(
         CHAMBER_LIMITS.minimumBlanks,
       );
+      expect(
+        Math.abs(chamber.counts.bullet - chamber.counts.blank),
+      ).toBeLessThanOrEqual(CHAMBER_LIMITS.maximumCountDifference);
       expect(chamber.counts).toEqual(countChamberCards(chamber.cards));
     }
   });
 
   it("can reach both configured chamber size boundaries", () => {
-    expect(createChamber(zeroRandom).cards).toHaveLength(4);
-    expect(createChamber(() => 0.999_999).cards).toHaveLength(6);
+    expect(createChamber(zeroRandom).cards).toHaveLength(2);
+    expect(createChamber(() => 0.999_999).cards).toHaveLength(8);
   });
 
-  it("rejects configuration that could load more than six cards", () => {
+  it("keeps every supported chamber size balanced", () => {
+    for (
+      let size = CHAMBER_LIMITS.minimumCards;
+      size <= CHAMBER_LIMITS.maximumCards;
+      size += 1
+    ) {
+      for (const rng of [zeroRandom, () => 0.999_999]) {
+        const chamber = createChamber(rng, {
+          ...GAME_CONFIG,
+          chamberSize: {
+            minimum: size,
+            maximum: size,
+          },
+        });
+
+        expect(chamber.cards).toHaveLength(size);
+        expect(chamber.counts.bullet).toBeGreaterThanOrEqual(1);
+        expect(chamber.counts.blank).toBeGreaterThanOrEqual(1);
+        expect(
+          Math.abs(chamber.counts.bullet - chamber.counts.blank),
+        ).toBeLessThanOrEqual(CHAMBER_LIMITS.maximumCountDifference);
+      }
+    }
+  });
+
+  it("rejects configuration that could load more than eight cards", () => {
     expect(() =>
       createChamber(zeroRandom, {
         ...GAME_CONFIG,
         chamberSize: {
-          minimum: 4,
+          minimum: CHAMBER_LIMITS.minimumCards,
           maximum: CHAMBER_LIMITS.maximumCards + 1,
         },
       }),
     ).toThrow(RangeError);
   });
 
-  it("applies the six-card limit to setup and later reloads", () => {
+  it("rejects configuration that could load fewer than two cards", () => {
+    expect(() =>
+      createChamber(zeroRandom, {
+        ...GAME_CONFIG,
+        chamberSize: {
+          minimum: CHAMBER_LIMITS.minimumCards - 1,
+          maximum: CHAMBER_LIMITS.maximumCards,
+        },
+      }),
+    ).toThrow(RangeError);
+  });
+
+  it("applies the eight-card limit to setup and later reloads", () => {
     const maximumRandom = () => 0.999_999;
     const started = createMatch("Alex", "Sam", maximumRandom);
     const reloaded = reloadChamber(
@@ -73,6 +113,11 @@ describe("random and chamber helpers", () => {
       );
       expect(state.announcedChamber.bullet).toBeGreaterThanOrEqual(1);
       expect(state.announcedChamber.blank).toBeGreaterThanOrEqual(1);
+      expect(
+        Math.abs(
+          state.announcedChamber.bullet - state.announcedChamber.blank,
+        ),
+      ).toBeLessThanOrEqual(CHAMBER_LIMITS.maximumCountDifference);
     }
   });
 

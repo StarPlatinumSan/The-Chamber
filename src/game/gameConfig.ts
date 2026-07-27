@@ -2,9 +2,10 @@ import type { ItemType } from "./gameTypes";
 
 export const CHAMBER_LIMITS = {
   minimumCards: 2,
-  maximumCards: 6,
+  maximumCards: 8,
   minimumBullets: 1,
   minimumBlanks: 1,
+  maximumCountDifference: 2,
 } as const;
 
 export interface GameConfig {
@@ -27,7 +28,7 @@ export const GAME_CONFIG: GameConfig = {
   maxPlayerNameLength: 32,
   maximumHealth: 4,
   chamberSize: {
-    minimum: 4,
+    minimum: CHAMBER_LIMITS.minimumCards,
     maximum: CHAMBER_LIMITS.maximumCards,
   },
   itemsPerPlayerPerReload: 2,

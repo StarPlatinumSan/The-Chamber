@@ -108,7 +108,7 @@ function PublicResolutionScreen({ resolution, onContinue }: { resolution: Public
 	);
 }
 
-function AdrenalineSelectionScreen({
+export function AdrenalineSelectionScreen({
 	opponentName,
 	opponentItems,
 	eligibleItemIds,
@@ -201,7 +201,7 @@ export function HowToPlayContent() {
 				</p>
 				<h3>The Chamber</h3>
 				<p>
-					Every reload shuffles {GAME_CONFIG.chamberSize.minimum} to {GAME_CONFIG.chamberSize.maximum} cards with at least one Bullet and one Empty Chamber. You can see how many cards remain and the original load, but never their order.
+					Every reload shuffles {GAME_CONFIG.chamberSize.minimum} to {GAME_CONFIG.chamberSize.maximum} cards with at least one Bullet and one Blank Round. The two counts never differ by more than 2. You can see how many cards remain and the original load, but never their order.
 				</p>
 			</section>
 
@@ -209,8 +209,8 @@ export function HowToPlayContent() {
 				<p className="rules-section__number" aria-hidden="true">
 					02
 				</p>
-				<h3>Bullets and Empty Chambers</h3>
-				<p>A Bullet deals 1 damage. An Empty Chamber deals no damage. A Cutter can make the next Bullet deal 2 damage.</p>
+				<h3>Bullets and Blanks</h3>
+				<p>A Bullet deals 1 damage. A Blank Round deals no damage. A Cutter can make the next Bullet deal 2 damage.</p>
 			</section>
 
 			<section className="rules-section">
@@ -218,7 +218,7 @@ export function HowToPlayContent() {
 					03
 				</p>
 				<h3>Target Yourself</h3>
-				<p>A Bullet hurts you and ends your turn. An Empty Chamber lets you keep the turn, so the device does not need to change hands.</p>
+				<p>A Bullet hurts you and ends your turn. A Blank Round lets you keep the turn, so the device does not need to change hands.</p>
 			</section>
 
 			<section className="rules-section">
@@ -226,7 +226,7 @@ export function HowToPlayContent() {
 					04
 				</p>
 				<h3>Target Your Opponent</h3>
-				<p>A Bullet hurts your opponent. An Empty Chamber causes no damage. Either result normally ends your turn.</p>
+				<p>A Bullet hurts your opponent. A Blank Round causes no damage. Either result normally ends your turn.</p>
 			</section>
 
 			<section className="rules-section rules-section--wide">

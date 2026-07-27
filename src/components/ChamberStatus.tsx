@@ -23,7 +23,7 @@ export function ChamberStatus({ cardsLeft, loadedBullets, loadedBlanks }: Chambe
 			</div>
 
 			<p className="chamber-status__load-label">Initial load</p>
-			<dl className="chamber-status__load" aria-label={`Initial load: ${safeLoadedBullets} ${safeLoadedBullets === 1 ? "bullet" : "bullets"} and ${safeLoadedBlanks} empty ${safeLoadedBlanks === 1 ? "chamber" : "chambers"}`}>
+			<dl className="chamber-status__load" aria-label={`Initial load: ${safeLoadedBullets} ${safeLoadedBullets === 1 ? "bullet" : "bullets"} and ${safeLoadedBlanks} blank ${safeLoadedBlanks === 1 ? "round" : "rounds"}`}>
 				<div className="chamber-status__round chamber-status__round--bullet" data-round="bullet" data-loaded={safeLoadedBullets}>
 					<dt>
 						<CardArtwork kind="bullet" decorative loading="eager" className="chamber-status__round-image" />
@@ -36,7 +36,7 @@ export function ChamberStatus({ cardsLeft, loadedBullets, loadedBlanks }: Chambe
 				<div className="chamber-status__round chamber-status__round--blank" data-round="blank" data-loaded={safeLoadedBlanks}>
 					<dt>
 						<CardArtwork kind="blank" decorative loading="eager" className="chamber-status__round-image" />
-						<span className="chamber-status__round-label">Empty chambers</span>
+						<span className="chamber-status__round-label">Blank rounds</span>
 					</dt>
 					<dd>
 						<strong>{safeLoadedBlanks}</strong>

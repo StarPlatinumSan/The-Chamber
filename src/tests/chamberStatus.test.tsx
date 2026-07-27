@@ -20,7 +20,7 @@ describe("ChamberStatus", () => {
     expect(markup).toContain('src="/cards/bullet.png"');
     expect(markup).toContain('src="/cards/blank-round.png"');
     expect(markup).toContain("Bullets");
-    expect(markup).toContain("Empty chambers");
+    expect(markup).toContain("Blank rounds");
 
     expect(markup).not.toContain("Rounds remaining");
     expect(markup).not.toContain("Revealed");

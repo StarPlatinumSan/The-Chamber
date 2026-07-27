@@ -26,7 +26,10 @@ export function GameOverScreen({
 }: GameOverScreenProps) {
   return (
     <main className="screen centered-screen game-over-screen">
-      <section className="result-sheet" aria-labelledby="winner-heading">
+      <section
+        className="result-sheet result-sheet--winner"
+        aria-labelledby="winner-heading"
+      >
         <h1 id="winner-heading">{winner.name} wins</h1>
 
         <dl className="result-grid">
