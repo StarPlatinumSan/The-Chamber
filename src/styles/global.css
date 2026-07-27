@@ -3491,22 +3491,6 @@ li {
   z-index: 1;
 }
 
-.private-reveal-gate__seal {
-  display: grid;
-  width: 44px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 3px double var(--brass);
-  border-radius: 50%;
-  background: var(--red-dark);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .private-reveal-gate h3 {
   margin: 0;
   color: var(--paper);
@@ -3583,10 +3567,6 @@ li {
   .private-reveal-gate {
     gap: var(--s1);
     padding-block: 0;
-  }
-
-  .private-reveal-gate__seal {
-    width: 36px;
   }
 
   .private-reveal-gate h3 {

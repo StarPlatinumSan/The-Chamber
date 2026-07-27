@@ -19,6 +19,7 @@ describe("private card reveal layout", () => {
     );
     expect(markup).toContain("Alex&#x27;s private card reveal");
     expect(markup).toContain("Hide the phone first");
+    expect(markup).not.toContain("private-reveal-gate__seal");
     expect(markup).toContain(
       "Make sure only Alex can see the screen before revealing the card.",
     );

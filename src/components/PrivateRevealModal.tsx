@@ -105,9 +105,6 @@ export function PrivateRevealModal({
           className="private-reveal-gate"
           aria-labelledby="private-reveal-gate-title"
         >
-          <span className="private-reveal-gate__seal" aria-hidden="true">
-            Private
-          </span>
           <h3 id="private-reveal-gate-title">Hide the phone first</h3>
           <p>
             Make sure only {playerName ?? "the current player"} can see the
