@@ -151,9 +151,7 @@ export function AdrenalineSelectionScreen({ opponentName, opponentItems, eligibl
 					<h1 className="adrenaline-title" id="adrenaline-title" ref={headingRef} tabIndex={-1}>
 						Steal an item
 					</h1>
-					<p className="adrenaline-opponent">
-						Choose one of <strong>{opponentName}</strong>&apos;s items
-					</p>
+					<p className="adrenaline-opponent">Choose one of {opponentName}&apos;s items</p>
 					<div className="adrenaline-hand" role="list" aria-label={`Items held by ${opponentName}. Swipe horizontally to browse.`} aria-busy={activatingItemId !== null} tabIndex={0}>
 						{opponentItems.map((item) => {
 							const eligible = eligibleItemIds.includes(item.id);
