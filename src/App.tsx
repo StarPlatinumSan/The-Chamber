@@ -40,11 +40,7 @@ function MusicToggleButton({ muted, onToggle, floating = false }: { muted: boole
 	);
 }
 
-export function shouldShowFloatingMusicToggle(
-	phase: GameState["phase"],
-	modalOpen: boolean,
-	hasPublicResolution: boolean,
-): boolean {
+export function shouldShowFloatingMusicToggle(phase: GameState["phase"], modalOpen: boolean, hasPublicResolution: boolean): boolean {
 	const winnerScreenVisible = phase === "gameOver" && !hasPublicResolution;
 	return !modalOpen && !winnerScreenVisible && phase !== "privateReveal" && (hasPublicResolution || (phase !== "playerTurn" && phase !== "resolvingShot"));
 }
@@ -158,13 +154,7 @@ export function AdrenalineSelectionScreen({ opponentName, opponentItems, eligibl
 					<p className="adrenaline-opponent">
 						Choose one of <strong>{opponentName}</strong>&apos;s items
 					</p>
-					<div
-						className="adrenaline-hand"
-						role="list"
-						aria-label={`Items held by ${opponentName}. Swipe horizontally to browse.`}
-						aria-busy={activatingItemId !== null}
-						tabIndex={0}
-					>
+					<div className="adrenaline-hand" role="list" aria-label={`Items held by ${opponentName}. Swipe horizontally to browse.`} aria-busy={activatingItemId !== null} tabIndex={0}>
 						{opponentItems.map((item) => {
 							const eligible = eligibleItemIds.includes(item.id);
 							const itemType = item.type as ItemType;
@@ -209,7 +199,8 @@ export function HowToPlayContent() {
 				</p>
 				<h3>The Chamber</h3>
 				<p>
-					Every reload shuffles {GAME_CONFIG.chamberSize.minimum} to {GAME_CONFIG.chamberSize.maximum} cards with at least one Bullet and one Blank Round. The two counts never differ by more than 2. You can see how many cards remain and the original load, but never their order.
+					Every reload shuffles {GAME_CONFIG.chamberSize.minimum} to {GAME_CONFIG.chamberSize.maximum} cards with at least one Bullet and one Blank Round. The two counts never differ by more than 2. You can see how many cards remain and the original load,
+					but never their order.
 				</p>
 			</section>
 

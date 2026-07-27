@@ -20,64 +20,51 @@ export function TitleScreen({
   return (
     <main className="screen title-screen">
       <section className="title-poster" aria-labelledby="game-title">
-        <div className="title-hero">
-          <header className="title-copy">
-            <div className="title-heading-slot">
-              <h1
-                id="game-title"
-                ref={titleRef}
-                data-fit-text="title"
-              >
-                The Chamber
-              </h1>
-            </div>
-            <p className="title-subtitle">
-              A local two-player game inspired directly by Buckshot Roulette
-            </p>
-          </header>
+        <div className="title-heading-slot">
+          <h1
+            id="game-title"
+            ref={titleRef}
+            data-fit-text="title"
+          >
+            The Chamber
+          </h1>
+        </div>
+        <p className="title-subtitle">
+          A local two-player game inspired directly by Buckshot Roulette
+        </p>
 
-          <div className="title-artwork" aria-hidden="true">
-            <img
-              src="/Chamber.png"
-              alt=""
-              decoding="async"
-              fetchPriority="high"
-            />
-          </div>
-
-          <div className="title-actions" aria-label="Main menu">
+        <div className="title-actions" aria-label="Main menu">
+          <button
+            type="button"
+            className="button button-primary button-large"
+            onClick={onStart}
+          >
+            Start New Match
+          </button>
+          {hasSavedMatch ? (
             <button
               type="button"
-              className="button button-primary button-large"
-              onClick={onStart}
+              className="button button-secondary button-large"
+              onClick={onContinue}
             >
-              Start New Match
+              Continue Match
             </button>
-            {hasSavedMatch ? (
-              <button
-                type="button"
-                className="button button-secondary button-large"
-                onClick={onContinue}
-              >
-                Continue Match
-              </button>
-            ) : null}
-            <div className="button-row">
-              <button
-                type="button"
-                className="button button-quiet"
-                onClick={onHowToPlay}
-              >
-                How to Play
-              </button>
-              <button
-                type="button"
-                className="button button-quiet"
-                onClick={onAbout}
-              >
-                About
-              </button>
-            </div>
+          ) : null}
+          <div className="button-row">
+            <button
+              type="button"
+              className="button button-quiet"
+              onClick={onHowToPlay}
+            >
+              How to Play
+            </button>
+            <button
+              type="button"
+              className="button button-quiet"
+              onClick={onAbout}
+            >
+              About
+            </button>
           </div>
         </div>
       </section>
