@@ -23,12 +23,13 @@ describe("mobile title screen structure", () => {
     );
     expect(markup.match(/id="game-title"/g)).toHaveLength(1);
     expect(markup).toContain('src="/Chamber.png"');
-    expect(markup).toContain("Local - Two Players - One Device");
     expect(markup).toContain('class="title-actions"');
     expect(markup).toContain(
-      "title-menu-button title-menu-button--primary",
+      'class="button button-primary button-large"',
     );
-    expect(markup).toContain("title-menu-button--quiet");
+    expect(markup).toContain('class="button button-quiet"');
+    expect(markup).not.toContain("title-menu-button");
+    expect(markup).not.toContain("title-kicker");
   });
 
   it("does not change the centered wrapper when Continue is available", () => {
