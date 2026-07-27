@@ -278,7 +278,7 @@ function AboutContent() {
 			<p>
 				<strong>THE CHAMBER is a fan-made local multiplayer adaptation inspired directly by Buckshot Roulette. It is not affiliated with or endorsed by the original game&apos;s creators or publisher.</strong>
 			</p>
-			<p>This private personal project uses original interface code and custom card artwork.</p>
+			<p>This private personal project uses original frontend code and custom cards generated with AI due to my lack of drawing skills. If an artist wishes to recreate the artwork, they are welcome to do so and will be credited for it.</p>
 		</div>
 	);
 }
