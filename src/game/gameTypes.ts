@@ -169,6 +169,7 @@ export interface GameState {
   chamber: ChamberCard[];
   chamberDiscard: ChamberCard[];
   announcedChamber: ChamberCounts;
+  roundNumber: number;
   itemDeck: ItemCard[];
   itemDiscard: ItemCard[];
   selectedTarget: PlayerIndex | null;

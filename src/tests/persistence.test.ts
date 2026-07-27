@@ -71,6 +71,7 @@ describe("match persistence", () => {
     expect(restored?.passTo).toBe(initial.activePlayer);
     expect(restored?.players).toEqual(initial.players);
     expect(restored?.chamber).toEqual(initial.chamber);
+    expect(restored?.roundNumber).toBe(initial.roundNumber);
     expect(restored?.privateReveal).toBeNull();
     expect(restored?.pendingAdrenaline).toBeNull();
   });
@@ -134,12 +135,27 @@ describe("match persistence", () => {
     expect(restoreMatch(JSON.stringify(payload))).toBeNull();
   });
 
+  it("restores older saves that do not contain a round number", () => {
+    const { payload } = validPayload();
+    delete payload.state.roundNumber;
+    const expectedRoundNumber = payload.state.publicLog.filter(
+      (event: { kind?: string }) => event.kind === "reload",
+    ).length;
+
+    expect(
+      restoreMatch(JSON.stringify(payload))?.roundNumber,
+    ).toBe(Math.max(1, expectedRoundNumber));
+  });
+
   it.each([
     ["dead unfinished player", (state: Record<string, any>) => {
       state.players[0].health = 0;
     }],
     ["invalid phase", (state: Record<string, any>) => {
       state.phase = "privateReveal";
+    }],
+    ["invalid round number", (state: Record<string, any>) => {
+      state.roundNumber = 0;
     }],
     ["invalid chamber card", (state: Record<string, any>) => {
       state.chamber[0] = "liveRound";

@@ -29,7 +29,15 @@ describe("Adrenaline item selection", () => {
       />,
     );
 
-    expect(markup).toContain('class="adrenaline-hand"');
+    expect(markup).toContain(
+      '<h1 class="adrenaline-title" id="adrenaline-title"',
+    );
+    expect(markup).toContain(">Steal an item</h1>");
+    expect(markup).toContain("Choose one of <strong>Opponent</strong>");
+    expect(markup).toContain(
+      'class="adrenaline-hand" role="list" aria-label="Items held by Opponent. Swipe horizontally to browse."',
+    );
+    expect(markup).toContain('tabindex="0"');
     expect(markup.match(/role="listitem"/g)).toHaveLength(8);
     expect(markup).toContain('data-item-id="opponent-item-0"');
     expect(markup).toContain('data-item-id="opponent-item-7"');

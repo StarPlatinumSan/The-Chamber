@@ -40,6 +40,15 @@ function MusicToggleButton({ muted, onToggle, floating = false }: { muted: boole
 	);
 }
 
+export function shouldShowFloatingMusicToggle(
+	phase: GameState["phase"],
+	modalOpen: boolean,
+	hasPublicResolution: boolean,
+): boolean {
+	const winnerScreenVisible = phase === "gameOver" && !hasPublicResolution;
+	return !modalOpen && !winnerScreenVisible && phase !== "privateReveal" && (hasPublicResolution || (phase !== "playerTurn" && phase !== "resolvingShot"));
+}
+
 function appReducer(state: GameState, action: AppAction): GameState {
 	if (action.type === "restoreState") {
 		return action.state;
@@ -108,17 +117,7 @@ function PublicResolutionScreen({ resolution, onContinue }: { resolution: Public
 	);
 }
 
-export function AdrenalineSelectionScreen({
-	opponentName,
-	opponentItems,
-	eligibleItemIds,
-	onSelect,
-}: {
-	opponentName: string;
-	opponentItems: readonly ItemCardView[];
-	eligibleItemIds: readonly string[];
-	onSelect: (cardId: string) => void;
-}) {
+export function AdrenalineSelectionScreen({ opponentName, opponentItems, eligibleItemIds, onSelect }: { opponentName: string; opponentItems: readonly ItemCardView[]; eligibleItemIds: readonly string[]; onSelect: (cardId: string) => void }) {
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const selectionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const [pendingItem, setPendingItem] = useState<ItemCardView | null>(null);
@@ -153,10 +152,19 @@ export function AdrenalineSelectionScreen({
 		<>
 			<main className="adrenaline-overlay" aria-labelledby="adrenaline-title">
 				<section className="adrenaline-sheet">
-					<h1 id="adrenaline-title" ref={headingRef} tabIndex={-1}>
-						Steal an item from {opponentName}
+					<h1 className="adrenaline-title" id="adrenaline-title" ref={headingRef} tabIndex={-1}>
+						Steal an item
 					</h1>
-					<div className="adrenaline-hand" role="list" aria-busy={activatingItemId !== null}>
+					<p className="adrenaline-opponent">
+						Choose one of <strong>{opponentName}</strong>&apos;s items
+					</p>
+					<div
+						className="adrenaline-hand"
+						role="list"
+						aria-label={`Items held by ${opponentName}. Swipe horizontally to browse.`}
+						aria-busy={activatingItemId !== null}
+						tabIndex={0}
+					>
 						{opponentItems.map((item) => {
 							const eligible = eligibleItemIds.includes(item.id);
 							const itemType = item.type as ItemType;
@@ -234,7 +242,10 @@ export function HowToPlayContent() {
 					05
 				</p>
 				<h3>Items</h3>
-				<p>Use valid items before pulling the trigger. Select a card to read its effect, then confirm whether you want to use it.</p>
+				<p>
+					Each player draws 2 items in rounds 1 and 2, 3 items in round 3, and 4 items from round 4 onward. An inventory can hold up to 8 items. Use valid items before pulling the trigger. Select a card to read its effect, then confirm whether you want to
+					use it.
+				</p>
 				<dl className="rules-items">
 					{Object.values(ITEM_DEFINITIONS).map((item) => (
 						<div key={item.name}>
@@ -292,10 +303,7 @@ export function App() {
 		return storage ? loadMatch(storage) !== null : false;
 	});
 	const [musicMuted, setMusicMuted] = useState(() => music.isMuted());
-	const pendingItemDrawIdsRef = useRef<[Set<string>, Set<string>]>([
-		new Set<string>(),
-		new Set<string>(),
-	]);
+	const pendingItemDrawIdsRef = useRef<[Set<string>, Set<string>]>([new Set<string>(), new Set<string>()]);
 	const musicMode = state.phase === "title" || state.phase === "setup" || state.phase === "gameOver" ? "opener" : "gameplay";
 
 	useEffect(() => {
@@ -419,22 +427,10 @@ export function App() {
 		[state],
 	);
 
-	const publicEvents = useMemo(
-		() =>
-			state.publicLog
-				.filter(
-					(event) =>
-						event.kind !== "shotRevealed" &&
-						event.kind !== "beerEjected",
-				)
-				.map((event) => formatPublicEvent(event, state.players)),
-		[state.players, state.publicLog],
-	);
+	const publicEvents = useMemo(() => state.publicLog.filter((event) => event.kind !== "shotRevealed" && event.kind !== "beerEjected").map((event) => formatPublicEvent(event, state.players)), [state.players, state.publicLog]);
 
 	const activeItems: readonly ItemCardView[] = state.players[state.activePlayer].items;
-	const newlyDrawnActiveItemIds = activeItems
-		.filter((item) => pendingItemDrawIdsRef.current[state.activePlayer].has(item.id))
-		.map((item) => item.id);
+	const newlyDrawnActiveItemIds = activeItems.filter((item) => pendingItemDrawIdsRef.current[state.activePlayer].has(item.id)).map((item) => item.id);
 
 	const acknowledgeItemDrawAnimation = (itemIds: readonly string[]) => {
 		const pendingIds = pendingItemDrawIdsRef.current[state.activePlayer];
@@ -573,14 +569,7 @@ export function App() {
 			content = <SetupScreen onStart={(playerOne, playerTwo) => dispatch(gameActions.startMatch(playerOne, playerTwo))} onBack={() => dispatch(gameActions.showTitle())} />;
 			break;
 		case "reloadAnnouncement": {
-			content = (
-				<ReloadAnnouncement
-					playerName={state.players[state.activePlayer].name}
-					bullets={state.announcedChamber.bullet}
-					blanks={state.announcedChamber.blank}
-					onContinue={() => dispatch(gameActions.acknowledgeReload())}
-				/>
-			);
+			content = <ReloadAnnouncement playerName={state.players[state.activePlayer].name} bullets={state.announcedChamber.bullet} blanks={state.announcedChamber.blank} onContinue={() => dispatch(gameActions.acknowledgeReload())} />;
 			break;
 		}
 		case "passDevice": {
@@ -657,44 +646,24 @@ export function App() {
 		content = <PublicResolutionScreen resolution={publicResolution} onContinue={finishPublicResolution} />;
 	}
 
-	const showFloatingMusicToggle = modal === null && state.phase !== "privateReveal" && (publicResolution !== null || (state.phase !== "playerTurn" && state.phase !== "resolvingShot"));
+	const showFloatingMusicToggle = shouldShowFloatingMusicToggle(state.phase, modal !== null, publicResolution !== null);
 
 	return (
 		<>
 			{content}
 			{showFloatingMusicToggle ? <MusicToggleButton muted={musicMuted} onToggle={toggleMusic} floating /> : null}
 			{modal === "howTo" ? (
-				<Modal
-					title="How to Play"
-					variant="instructions"
-					dismissible
-					closeOnEscape
-					showCloseButton
-					onClose={() => setModal(null)}
-				>
+				<Modal title="How to Play" variant="instructions" dismissible closeOnEscape showCloseButton onClose={() => setModal(null)}>
 					<HowToPlayContent />
 				</Modal>
 			) : null}
 			{modal === "about" ? (
-				<Modal
-					title="About The Chamber"
-					dismissible
-					closeOnEscape
-					showCloseButton
-					onClose={() => setModal(null)}
-				>
+				<Modal title="About The Chamber" dismissible closeOnEscape showCloseButton onClose={() => setModal(null)}>
 					<AboutContent />
 				</Modal>
 			) : null}
 			{modal === "settings" ? (
-				<Modal
-					title="Match Settings"
-					variant="settings"
-					dismissible
-					closeOnEscape
-					showCloseButton
-					onClose={() => setModal(null)}
-				>
+				<Modal title="Match Settings" variant="settings" dismissible closeOnEscape showCloseButton onClose={() => setModal(null)}>
 					<div className="settings-list">
 						<button type="button" className="button button-secondary" onClick={() => setModal("howTo")}>
 							How to Play

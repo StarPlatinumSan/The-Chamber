@@ -89,6 +89,7 @@ export function createInitialGameState(
       bullet: 0,
       blank: 0,
     },
+    roundNumber: 0,
     itemDeck: [],
     itemDiscard: [],
     selectedTarget: null,
@@ -275,6 +276,7 @@ export function advanceTurn(
 
 function dealReloadItems(
   state: GameState,
+  requestedItemCount: number,
   rng: RandomSource,
   config: GameConfig,
 ): {
@@ -284,7 +286,7 @@ function dealReloadItems(
   const firstDraw = drawItems(
     state.itemDeck,
     state.itemDiscard,
-    config.itemsPerPlayerPerReload,
+    requestedItemCount,
     state.players[0].items.length,
     rng,
     config,
@@ -292,7 +294,7 @@ function dealReloadItems(
   const secondDraw = drawItems(
     firstDraw.drawPile,
     firstDraw.discardPile,
-    config.itemsPerPlayerPerReload,
+    requestedItemCount,
     state.players[1].items.length,
     rng,
     config,
@@ -321,14 +323,38 @@ function dealReloadItems(
   };
 }
 
+export function itemDrawCountForRound(
+  roundNumber: number,
+  config: GameConfig = GAME_CONFIG,
+): number {
+  if (!Number.isInteger(roundNumber) || roundNumber < 1) {
+    throw new RangeError("roundNumber must be a positive integer.");
+  }
+
+  if (roundNumber <= 2) {
+    return config.itemDrawsPerPlayer.roundsOneAndTwo;
+  }
+  if (roundNumber === 3) {
+    return config.itemDrawsPerPlayer.roundThree;
+  }
+  return config.itemDrawsPerPlayer.roundFourAndLater;
+}
+
 export function reloadChamber(
   state: GameState,
   requiresPassAfterReload: boolean,
   rng: RandomSource = secureRandom,
   config: GameConfig = GAME_CONFIG,
 ): GameState {
+  const roundNumber = state.roundNumber + 1;
+  const requestedItemCount = itemDrawCountForRound(roundNumber, config);
   const created = createChamber(rng, config);
-  const itemDeal = dealReloadItems(state, rng, config);
+  const itemDeal = dealReloadItems(
+    state,
+    requestedItemCount,
+    rng,
+    config,
+  );
   let next = itemDeal.state;
   next = {
     ...next,
@@ -336,6 +362,7 @@ export function reloadChamber(
     chamber: created.cards,
     chamberDiscard: [],
     announcedChamber: created.counts,
+    roundNumber,
     requiresPassAfterReload,
     passTo: null,
     privateReveal: null,

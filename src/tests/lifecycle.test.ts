@@ -17,6 +17,7 @@ describe("match lifecycle", () => {
     expect(state.players[1].health).toBe(GAME_CONFIG.maximumHealth);
     expect(state.players[0].items).toHaveLength(2);
     expect(state.players[1].items).toHaveLength(2);
+    expect(state.roundNumber).toBe(1);
     expect(state.activePlayer).toBe(0);
     expect(state.stats.turnsStarted).toBe(1);
   });
@@ -56,6 +57,7 @@ describe("match lifecycle", () => {
     ]);
     expect(rematch.winner).toBeNull();
     expect(rematch.stats.turnsStarted).toBe(1);
+    expect(rematch.roundNumber).toBe(1);
     expect(rematch.phase).toBe("reloadAnnouncement");
   });
 

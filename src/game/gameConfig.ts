@@ -1,5 +1,11 @@
 import type { ItemType } from "./gameTypes";
 
+export interface ItemDrawSchedule {
+  readonly roundsOneAndTwo: number;
+  readonly roundThree: number;
+  readonly roundFourAndLater: number;
+}
+
 export const CHAMBER_LIMITS = {
   minimumCards: 2,
   maximumCards: 8,
@@ -16,7 +22,7 @@ export interface GameConfig {
     readonly minimum: number;
     readonly maximum: number;
   };
-  readonly itemsPerPlayerPerReload: number;
+  readonly itemDrawsPerPlayer: ItemDrawSchedule;
   readonly handLimit: number;
   readonly itemQuantities: Readonly<Record<ItemType, number>>;
   readonly publicLogLimit: number;
@@ -31,7 +37,11 @@ export const GAME_CONFIG: GameConfig = {
     minimum: CHAMBER_LIMITS.minimumCards,
     maximum: CHAMBER_LIMITS.maximumCards,
   },
-  itemsPerPlayerPerReload: 2,
+  itemDrawsPerPlayer: {
+    roundsOneAndTwo: 2,
+    roundThree: 3,
+    roundFourAndLater: 4,
+  },
   handLimit: 8,
   itemQuantities: {
     loupe: 4,

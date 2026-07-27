@@ -8,6 +8,7 @@ import {
   createItemDeck,
   createMatch,
   drawItems,
+  itemDrawCountForRound,
   reloadChamber,
   sequenceRandom,
   shuffle,
@@ -140,6 +141,7 @@ describe("item deck helpers", () => {
   });
 
   it.each([
+    { handSize: 5, expected: 3 },
     { handSize: 6, expected: 2 },
     { handSize: 7, expected: 1 },
     { handSize: 8, expected: 0 },
@@ -150,16 +152,17 @@ describe("item deck helpers", () => {
         item("loupe", "1"),
         item("beer", "1"),
         item("cutter", "1"),
+        item("handcuffs", "1"),
       ];
       const result = drawItems(
         drawPile,
         [],
-        2,
+        4,
         handSize,
         zeroRandom,
       );
       expect(result.drawn).toHaveLength(expected);
-      expect(drawPile).toHaveLength(3);
+      expect(drawPile).toHaveLength(4);
     },
   );
 
@@ -188,5 +191,57 @@ describe("item deck helpers", () => {
   it("rejects invalid draw arguments", () => {
     expect(() => drawItems([], [], -1)).toThrow(RangeError);
     expect(() => drawItems([], [], 1, -1)).toThrow(RangeError);
+  });
+});
+
+describe("round item progression", () => {
+  it.each([
+    { roundNumber: 1, expected: 2 },
+    { roundNumber: 2, expected: 2 },
+    { roundNumber: 3, expected: 3 },
+    { roundNumber: 4, expected: 4 },
+    { roundNumber: 12, expected: 4 },
+  ])(
+    "draws $expected items per player in round $roundNumber",
+    ({ roundNumber, expected }) => {
+      expect(itemDrawCountForRound(roundNumber)).toBe(expected);
+    },
+  );
+
+  it("rejects invalid round numbers", () => {
+    expect(() => itemDrawCountForRound(0)).toThrow(RangeError);
+    expect(() => itemDrawCountForRound(1.5)).toThrow(RangeError);
+  });
+
+  it("applies the progression on reloads without exceeding eight items", () => {
+    let state = createMatch("Alex", "Sam", zeroRandom);
+    expect(state.roundNumber).toBe(1);
+    expect(state.players.map((player) => player.items.length)).toEqual([
+      2, 2,
+    ]);
+
+    state = reloadChamber(state, false, zeroRandom);
+    expect(state.roundNumber).toBe(2);
+    expect(state.players.map((player) => player.items.length)).toEqual([
+      4, 4,
+    ]);
+
+    state = reloadChamber(state, false, zeroRandom);
+    expect(state.roundNumber).toBe(3);
+    expect(state.players.map((player) => player.items.length)).toEqual([
+      7, 7,
+    ]);
+
+    state = reloadChamber(state, false, zeroRandom);
+    expect(state.roundNumber).toBe(4);
+    expect(state.players.map((player) => player.items.length)).toEqual([
+      8, 8,
+    ]);
+
+    state = reloadChamber(state, false, zeroRandom);
+    expect(state.roundNumber).toBe(5);
+    expect(state.players.map((player) => player.items.length)).toEqual([
+      8, 8,
+    ]);
   });
 });

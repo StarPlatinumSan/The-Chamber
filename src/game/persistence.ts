@@ -42,6 +42,7 @@ interface PersistedState {
   chamber: ChamberCard[];
   chamberDiscard: ChamberCard[];
   announcedChamber: ChamberCounts;
+  roundNumber: number;
   itemDeck: ItemCard[];
   itemDiscard: ItemCard[];
   selectedTarget: PlayerIndex | null;
@@ -453,6 +454,13 @@ function parsePersistedState(
   const itemDiscard = parseItemArray(value.itemDiscard);
   const stats = parseStats(value.stats);
   const publicLog = parsePublicLog(value.publicLog, config);
+  const roundNumber =
+    value.roundNumber === undefined && publicLog
+      ? Math.max(
+          1,
+          publicLog.filter((event) => event.kind === "reload").length,
+        )
+      : value.roundNumber;
 
   if (
     !phase ||
@@ -469,6 +477,7 @@ function parsePersistedState(
     typeof value.requiresPassAfterReload !== "boolean" ||
     !stats ||
     !publicLog ||
+    !isIntegerInRange(roundNumber, 1, 1_000_000_000) ||
     !isIntegerInRange(value.nextEventId, 1, 1_000_000_000)
   ) {
     return null;
@@ -497,6 +506,7 @@ function parsePersistedState(
     chamber,
     chamberDiscard,
     announcedChamber,
+    roundNumber,
     itemDeck,
     itemDiscard,
     selectedTarget: value.selectedTarget,
@@ -556,6 +566,7 @@ export function serializeMatch(
       chamber: [...state.chamber],
       chamberDiscard: [...state.chamberDiscard],
       announcedChamber: { ...state.announcedChamber },
+      roundNumber: state.roundNumber,
       itemDeck: state.itemDeck.map((item) => ({ ...item })),
       itemDiscard: state.itemDiscard.map((item) => ({ ...item })),
       selectedTarget: state.selectedTarget,

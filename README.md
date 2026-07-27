@@ -115,7 +115,7 @@ That file controls values such as:
 
 - Maximum and starting health
 - Minimum and maximum chamber size
-- Items dealt on each reload
+- Round-based item draws
 - Maximum hand size
 - Quantities of every item in the item deck
 - Device-handoff hold duration
